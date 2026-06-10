@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dev.db
+.env
+*.log
+.DS_Store
+Thumbs.db
+backend/prisma/migrations/
+*.bak
+backend/frontend/
+backend/src/generated/
+summary.tmp.md

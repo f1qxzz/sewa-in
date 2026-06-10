@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String       @id @default(cuid())
+  name      String
+  email     String       @unique
+  password  String
+  phone     String?
+  role      String       @default("OPERATOR")
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  rentals   RentalOrder[]
+}
+
+model Customer {
+  id        String       @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  address   String?
+  idCard    String?
+  notes     String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  rentals   RentalOrder[]
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  items       Item[]
+}
+
+model Item {
+  id          String           @id @default(cuid())
+  name        String
+  categoryId  String
+  category    Category         @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  brand       String?
+  model       String?
+  year        Int?
+  plateNumber String?
+  serialNumber String?
+  description String?
+  dailyRate   Float
+  weeklyRate  Float?
+  monthlyRate Float?
+  deposit     Float?
+  status      String           @default("AVAILABLE")
+  image       String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  rentalItems RentalItem[]
+  maintenance Maintenance[]
+}
+
+model RentalOrder {
+  id           String       @id @default(cuid())
+  orderNumber  String       @unique
+  customerId   String
+  customer     Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User         @relation(fields: [userId], references: [id])
+  startDate    DateTime
+  endDate      DateTime
+  totalAmount  Float
+  discount     Float        @default(0)
+  downPayment  Float        @default(0)
+  status       String       @default("ACTIVE")
+  notes        String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  items        RentalItem[]
+  return       Return?
+  payments     Payment[]
+}
+
+model RentalItem {
+  id            String      @id @default(cuid())
+  rentalOrderId String
+  rentalOrder   RentalOrder @relation(fields: [rentalOrderId], references: [id], onDelete: Cascade)
+  itemId        String
+  item          Item        @relation(fields: [itemId], references: [id])
+  dailyRate     Float
+  quantity      Int         @default(1)
+  subtotal      Float
+}
+
+model Return {
+  id              String       @id @default(cuid())
+  rentalOrderId   String       @unique
+  rentalOrder     RentalOrder  @relation(fields: [rentalOrderId], references: [id], onDelete: Cascade)
+  actualReturnDate DateTime
+  lateDays        Int          @default(0)
+  lateFee         Float        @default(0)
+  damageFee       Float        @default(0)
+  damageNotes     String?
+  condition       String       @default("GOOD")
+  createdAt       DateTime     @default(now())
+}
+
+model Payment {
+  id            String      @id @default(cuid())
+  rentalOrderId String
+  rentalOrder   RentalOrder @relation(fields: [rentalOrderId], references: [id], onDelete: Cascade)
+  amount        Float
+  method        String      @default("CASH")
+  type          String      @default("RENTAL_PAYMENT")
+  reference     String?
+  notes         String?
+  paidAt        DateTime    @default(now())
+  createdAt     DateTime    @default(now())
+}
+
+model Maintenance {
+  id          String   @id @default(cuid())
+  itemId      String
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  description String
+  cost        Float
+  date        DateTime @default(now())
+  type        String   @default("REPAIR")
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

@@ -1,0 +1,131 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-indigo-50: #FDF6F0;
+  --color-indigo-100: #F5E6D8;
+  --color-indigo-200: #E8D0BC;
+  --color-indigo-300: #D6B89A;
+  --color-indigo-400: #C49A78;
+  --color-indigo-500: #A96F44;
+  --color-indigo-600: #8C5A36;
+  --color-indigo-700: #704728;
+  --color-indigo-800: #5A391F;
+  --color-indigo-900: #3B2A1E;
+
+  --color-violet-50: #FFFBF0;
+  --color-violet-100: #FFF5DC;
+  --color-violet-200: #F2ECB6;
+  --color-violet-300: #E8DDA0;
+  --color-violet-400: #DECE88;
+  --color-violet-500: #D6B477;
+  --color-violet-600: #B89450;
+  --color-violet-700: #9A7830;
+
+  --color-sky-50: #FEFCF5;
+  --color-sky-100: #FDF8E8;
+  --color-sky-200: #F5EED0;
+  --color-sky-500: #D6C490;
+  --color-sky-600: #B8A060;
+
+  --color-amber-50: #FFF8F0;
+  --color-amber-400: #D6A050;
+  --color-amber-500: #C48A30;
+  --color-amber-600: #A07020;
+
+  --color-emerald-50: #F5FDF0;
+  --color-emerald-500: #8CB870;
+  --color-emerald-600: #609040;
+}
+
+:root {
+  --color-primary: #A96F44;
+  --color-secondary: #F2ECB6;
+  --color-accent: #D6B477;
+  --color-bg: #F8F3E8;
+  --color-surface: rgba(255, 252, 242, 0.85);
+  --color-text: #3B2A1E;
+  --color-muted: #7A6A5C;
+  --color-border: rgba(169, 111, 68, 0.25);
+  --gradient-main: linear-gradient(135deg, #A96F44 0%, #D6B477 45%, #F2ECB6 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(169,111,68,0.18), rgba(242,236,182,0.45));
+}
+
+/* ─── Warm body background ─── */
+body {
+  background: linear-gradient(135deg, #F8F3E8 0%, #FFFBF0 50%, #FDF6F0 100%);
+  min-height: 100vh;
+}
+
+/* ─── Smooth scroll ─── */
+html { scroll-behavior: smooth; }
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C49A78; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A96F44; }
+
+/* ─── Glassmorphism base ─── */
+.glass {
+  background: rgba(255, 252, 242, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(169, 111, 68, 0.15);
+}
+
+.glass-dark {
+  background: rgba(59, 42, 30, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(242, 236, 182, 0.08);
+}
+
+/* ─── Card hover lift ─── */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(169, 111, 68, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ─── Gradient text ─── */
+.text-gradient {
+  background: linear-gradient(135deg, #A96F44, #D6B477);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Fade in animation ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 { animation-delay: 0.05s; }
+.animate-fade-in-delay-2 { animation-delay: 0.1s; }
+.animate-fade-in-delay-3 { animation-delay: 0.15s; }
+.animate-fade-in-delay-4 { animation-delay: 0.2s; }
+
+/* ─── Subtle noise overlay ─── */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  pointer-events: none;
+}
+
+/* ─── Spin animation for loading ─── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
